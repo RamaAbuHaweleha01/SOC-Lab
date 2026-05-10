@@ -1,2 +1,1 @@
-# SOC
-# SOC
+the new FILES & Implement
