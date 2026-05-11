@@ -1,0 +1,32 @@
+services:
+  modsecurity_waf:
+    image: owasp/modsecurity-crs:nginx
+    container_name: modsecurity_waf
+    restart: unless-stopped
+    ports:
+      - "80:8080"  # Map host port 80 to container port 8080
+    environment:
+      - BACKEND=http://target-web:80
+      - PARANOIA=1
+      - PORT=8080  # Shift internal port above 1024
+    volumes:
+      # Map your custom rules file into the container
+      - ./rules/crs-rules.conf:/etc/modsecurity.d/owasp-crs/rules/RESPONSE-999-CUSTOM.conf:ro
+    networks:
+      - soc_network
+    depends_on:
+      - target-web
+
+  target-web:
+    image: vulnerable-web:latest
+    container_name: target-web
+    restart: unless-stopped
+    networks:
+      - soc_network
+    expose:
+      - "80"
+
+networks:
+  soc_network:
+    external: true
+    name: soc_network
