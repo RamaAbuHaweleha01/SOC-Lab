@@ -12,6 +12,8 @@ services:
     volumes:
       # Map your custom rules file into the container
       - ./rules/crs-rules.conf:/etc/modsecurity.d/owasp-crs/rules/RESPONSE-999-CUSTOM.conf:ro
+      - ./logs/nginx:/var/log/nginx
+      - ./logs/modsec:/var/log/modsecurity
     networks:
       - soc_network
     depends_on:
